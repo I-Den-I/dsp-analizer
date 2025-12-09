@@ -1,0 +1,117 @@
+:root {
+    /* --- Стандартна тема (ТЕМНА) --- */
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --border-color: #333333;
+    --navbar-bg: #0d6efd; /* Primary blue */
+    --input-bg: #2b2b2b;
+    --input-text: #ffffff;
+}
+
+.light-theme {
+    /* --- Світла тема --- */
+    --bg-body: #f8f9fa;
+    --bg-card: #ffffff;
+    --text-main: #212529;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+    --navbar-bg: #0d6efd;
+    --input-bg: #ffffff;
+    --input-text: #212529;
+}
+
+body {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Перевизначення стилів карток Bootstrap */
+.card {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+.navbar {
+    background-color: var(--navbar-bg) !important;
+}
+
+/* Стилі для полів вводу в темній темі */
+.form-control {
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-color: var(--border-color);
+}
+.form-control:focus {
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-color: #0d6efd; /* Акцент при фокусі */
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+/* Виправлення для вибору файлу (іноді текст залишається чорним) */
+.form-control::file-selector-button {
+    background-color: var(--border-color);
+    color: var(--text-main);
+    border: none;
+}
+
+/* --- Градієнтний текст Created by --- */
+.creator-badge {
+    font-weight: 800;
+    background: linear-gradient(90deg, #ff00cc, #3333ff, #00dbde, #fc00ff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-anim 4s ease infinite;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 2px 5px;
+}
+
+@keyframes gradient-anim {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Стилі для зображень графіків */
+.plot-img { 
+    cursor: zoom-in; 
+    transition: transform 0.2s; 
+    border-radius: 5px;
+    /* Додаємо тонку рамку, щоб чорний графік не зливався з чорною карткою */
+    border: 1px solid var(--border-color);
+}
+.plot-img:hover { transform: scale(1.02); }
+
+/* Кнопка зміни теми */
+#themeToggle {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+#themeToggle:hover { transform: rotate(20deg); }
+
+/* --- ВИПРАВЛЕННЯ ДЛЯ МОДАЛЬНОГО ВІКНА (POPUP) --- */
+.modal-content {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--border-color);
+}
+
+/* У темній темі хрестик закриття (btn-close) чорний і його не видно.
+   Інвертуємо його колір, якщо тема НЕ світла. */
+body:not(.light-theme) .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
